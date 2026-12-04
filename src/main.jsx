@@ -15,6 +15,7 @@ import AddVocab from './components/vocab/AddVocab.jsx';
 import AddProject from './components/project/AddProject.jsx';
 import AddComment from './components/comment/AddComment.jsx';
 import Vocab from './components/vocab/Vocab.jsx'
+import Projects from './components/project/Projects.jsx'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')).render(
                         <Route path="add" element={<AddOpus />} />
                     </Route>
                     <Route path="study" >
+                        <Route index element={<Projects />} />
                         <Route path=":workId" element={<Study />} />
                         <Route path="add/:workId" element={<AddProject />} />
                     </Route>
