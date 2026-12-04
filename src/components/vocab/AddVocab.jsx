@@ -1,9 +1,9 @@
-import { getFormData, buildSubmitRequest } from "../utils/form_utils";
-import { fetchAll, fetchOne, sendRequest } from "../utils/api_utils";
+import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
+import { fetchAll, fetchOne, sendRequest } from "../../utils/api_utils";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import SimpleInput from "./form/SimpleInput";
-import Select from "./form/Select";
+import SimpleInput from "../ui/form/SimpleInput";
+import Select from "../ui/form/Select";
 
 export default function AddVocab() {
 

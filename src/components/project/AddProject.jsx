@@ -1,6 +1,6 @@
 import { getFormData, buildSubmitRequest } from '../../utils/form_utils';
 import { sendRequest } from '../../utils/api_utils.js';
-import SimpleInput from '../form/SimpleInput.jsx';
+import SimpleInput from '../ui/form/SimpleInput.jsx';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 export default function AddProject() {
@@ -28,10 +28,9 @@ export default function AddProject() {
     return (
         <>
             <div className='text-red-600' >
-                {errors && Object.keys(errors).map((cat) => (
+                {errors && errors.map((err) => (
                     <>
-                        <div className='text-lg font-bold'>{cat}</div>
-                        <p>{errors[cat]}</p>
+                        <p>{err}</p>
                     </>
                 ))}</div>
             <form onSubmit={handleAddProject}>

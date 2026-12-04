@@ -1,9 +1,11 @@
 
 import { getFormData, buildSubmitRequest } from "../utils/form_utils.js";
 import { sendRequest } from "../utils/api_utils";
-import LineRow from "./table/LineRow.jsx";
+import Converter from "../utils/lit_utils";
 
-export default function Poem({ work, errors, newLineSetter, errorSetter }) {
+export default function Poem({ work, newLineSetter, errorSetter }) {
+
+  const [buildLine, buildTooltip] = Converter();
 
   const handleNewLine = (e) => {
     const $btn = e.currentTarget;
@@ -28,7 +30,7 @@ export default function Poem({ work, errors, newLineSetter, errorSetter }) {
     $btn.classList.remove("hidden");
   };
 
-  return work && work.opus.author ? (
+  return work && (
     <>
       <h2>
         {work.opus.author.name} {work.opus.title}
@@ -53,7 +55,30 @@ export default function Poem({ work, errors, newLineSetter, errorSetter }) {
             </thead>
             <tbody className="divide-y divide-gray-200">
               {work.opus.lines[sec].map((li) => (
-                <LineRow key={li.id} line={li} />
+                <tr key={li.id}>
+                  <td className="p-2">{li.number}</td>
+                  <td className="p-2">
+                    {li.vocabReferences.length > 0 || li.comments.length > 0
+                      ? buildLine(li).map((it) =>
+                          it.type == "tooltip"
+                            ? buildTooltip(it.text, li.text, it)
+                            : it.text,
+                        )
+                      : li.text}
+                  </td>
+                  <td className="p-2">
+                    <a className="text-blue-600 underline" href={`/vocab/add/${li.id}`}>
+                      Add vocab
+                    </a>
+                    &nbsp;
+                    <a
+                      className="text-blue-600 underline"
+                      href={`/comments/add/${li.id}`}
+                    >
+                      Add comment
+                    </a>
+                  </td>
+                </tr>
               ))}
 
               <tr>
@@ -135,12 +160,5 @@ export default function Poem({ work, errors, newLineSetter, errorSetter }) {
             </table>
         )}
     </>
-  ) : (
-    <div className="text-red-500">
-      One or more errors occurred:
-      {errors.map((error, i) => (
-        <p key={i}>{error}</p>
-      ))}
-    </div>
-  );
+  )
 }

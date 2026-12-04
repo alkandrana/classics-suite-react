@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { getFormData, buildSubmitRequest } from "../utils/form_utils";
-import { fetchOne, sendRequest } from "../utils/api_utils";
+import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
+import { fetchOne, sendRequest } from "../../utils/api_utils";
 import { useState } from "react";
-import SimpleInput from "./form/SimpleInput";
+import SimpleInput from "../ui/form/SimpleInput";
 
 export default function AddComment() {
   const { lineId } = useParams();

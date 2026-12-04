@@ -4,15 +4,17 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './index.css'
 import App from './components/App.jsx'
 import HomePage from "./components/HomePage.jsx";
-import AddAuthor from './components/AddAuthor.jsx';
+import AddAuthor from './components/author/AddAuthor.jsx';
 import AddOpus from './components/opus/AddOpus.jsx';
 import Opus from './components/opus/Opus.jsx';
-import Study from './components/Study.jsx';
+import Study from './components/project/Study.jsx';
 import Register from './components/account/Register.jsx';
 import Login from './components/account/Login.jsx';
-import AddVocab from './components/AddVocab.jsx';
+import Dashboard from './components/account/Dashboard.jsx';
+import AddVocab from './components/vocab/AddVocab.jsx';
 import AddProject from './components/project/AddProject.jsx';
-import AddComment from './components/AddComment.jsx';
+import AddComment from './components/comment/AddComment.jsx';
+import Vocab from './components/vocab/Vocab.jsx'
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
@@ -21,6 +23,7 @@ createRoot(document.getElementById('root')).render(
                 <Route path="/" element={<App />}>
                     <Route index element={<HomePage />} />
                     <Route path='account'>
+                        <Route index element={<Dashboard/>} />
                         <Route path="register" element={<Register />} />
                         <Route path="login" element={<Login />} />
                     </Route>
@@ -36,6 +39,7 @@ createRoot(document.getElementById('root')).render(
                         <Route path="add/:workId" element={<AddProject />} />
                     </Route>
                     <Route path="vocab">
+                        <Route index element={<Vocab/>}/>
                         <Route path="add/:lineId" element={<AddVocab />} />
                     </Route>
                     <Route path="comments">

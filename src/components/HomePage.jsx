@@ -1,5 +1,35 @@
-import WorkList from "./WorkList"
+import WorkList from "./opus/WorkList"
 export default function HomePage() {
+
+    const keys = [
+        {
+            name: "code",
+            type: "simple",
+            label: "Code"
+        },
+        {
+            name: "title",
+            type: "simple",
+            label: "Title"
+        },
+        {
+            name: "language",
+            type: "complex",
+            subname: "name",
+            label: "Language"
+        },
+        {
+            name: "author",
+            type: "complex",
+            subname: "name",
+            label: "Author"
+        }
+    ]
+    const links = {
+        viewLink: "work",
+        editLink: "study",
+        deleteLink: ""
+    }
     return (
         <>
             <div className="grid grid-cols-2 gap-4">
@@ -15,7 +45,7 @@ export default function HomePage() {
                     </p>
                 </div>
             </div>
-            <WorkList/>
+            <WorkList keys={keys} recordType={"opera"} links={links}/>
         </>
     )
 }

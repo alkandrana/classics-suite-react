@@ -1,4 +1,4 @@
-import Auth from "../form/Auth"
+import Auth from "../ui/form/Auth"
 import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
 import { sendRequest } from "../../utils/api_utils";
 import { useNavigate } from "react-router-dom";
@@ -18,9 +18,14 @@ export default function Register(){
     }
 }
 
-    return errors.length > 0 ? (
-        <div className="text-red-500">{errors.map((error, i) => <p key={i}>{error}</p>)}</div>
-    ) : (
-        <Auth handleSubmitForm={handleSubmit}/>
+    return (
+        <>
+            <h1 className="text-lg">Register</h1>
+            {errors.length > 0 ? (
+                <div className="text-red-500">{errors.map((error, i) => <p key={i}>{error}</p>)}</div>
+            ) : (
+                <Auth handleSubmitForm={handleSubmit}/>
+            )}
+        </>
     )
 }

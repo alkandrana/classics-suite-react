@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from "react-router-dom";
-import Poem from "./Poem";
-import { fetchOne } from '../utils/api_utils.js';
-import { groupLines } from '../utils/basic_utils.js';
+import Poem from "../Poem";
+import { fetchOne } from '../../utils/api_utils.js';
+import { groupLines } from '../../utils/basic_utils.js';
 
 export default function Study() {
   const { workId } = useParams();
@@ -41,5 +41,17 @@ export default function Study() {
     });
   }, [lineAdd]);
 
-  return <Poem work={work} errors={errors} newLineSetter={setLineAdd} errorSetter={setErrors} />;
+  return (
+    <>
+      {
+        errors.length > 0 && errors.map((err) => (
+          <div className='text-red-600'>{err}</div>
+        ))
+      }
+      {
+        work ? ( <Poem work={work} newLineSetter={setLineAdd} errorSetter={setErrors} />) : (
+        <div className='text-md'>Loading...</div>)
+      }
+    </>
+  );
 }

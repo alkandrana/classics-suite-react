@@ -1,8 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom";
-import { getFormData, buildSubmitRequest } from "../utils/form_utils";
-import { sendRequest } from "../utils/api_utils";
-import SimpleInput from "./form/SimpleInput";
+import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
+import { sendRequest } from "../../utils/api_utils";
+import SimpleInput from "../ui/form/SimpleInput";
 
 export default function AddAuthor() {
     const [success, setSuccess] = useState("");

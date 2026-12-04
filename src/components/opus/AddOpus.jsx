@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { sendRequest, fetchAll } from "../../utils/api_utils";
 import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
-import SimpleInput from "../form/SimpleInput";
-import Select from "../form/Select";
+import SimpleInput from "../ui/form/SimpleInput";
+import Select from "../ui/form/Select";
 
 export default function AddOpus() {
   const [success, setSuccess] = useState("");

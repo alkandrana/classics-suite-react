@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { getFormData, buildSubmitRequest } from "../../utils/form_utils";
 import { sendRequest } from "../../utils/api_utils";
 import { useState } from "react";
-import Auth from "../form/Auth";
+import Auth from "../ui/form/Auth";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -26,6 +26,7 @@ export default function Login() {
 
     return (
         <>
+            <h1 className="text-lg">Log In</h1>
             <div className="text-red-500">
                 {errors.length > 0 && errors.map((err, i) =>
                     <p key={i}>{err}</p>
