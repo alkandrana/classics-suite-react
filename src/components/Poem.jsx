@@ -59,11 +59,12 @@ export default function Poem({ work, newLineSetter, errorSetter }) {
                   <td className="p-2">{li.number}</td>
                   <td className="p-2">
                     {li.vocabReferences.length > 0 || li.comments.length > 0
-                      ? buildLine(li).map((it) =>
-                          it.type == "tooltip"
+                      ? buildLine(li).map((it) => {
+                          console.log(it)
+                          return it.type == "tooltip"
                             ? buildTooltip(it.text, li.text, it)
-                            : it.text,
-                        )
+                            : it.text
+                        })
                       : li.text}
                   </td>
                   <td className="p-2">

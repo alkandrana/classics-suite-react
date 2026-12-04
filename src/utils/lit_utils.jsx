@@ -72,11 +72,14 @@
       );
       line.comments.forEach((c, i) => {
         let commentObj = getPosition(c.reference, line.text, c.note);
+        console.log("Building Line: ", commentObj);
         let currentObj = tooltipDetails.find(
           (t) => t.start == commentObj.start && t.end == commentObj.end,
         );
+        console.log("Adding comment to vocab: ", currentObj);
+        console.log("Current object: ", tooltipDetails[i]);
         if (currentObj) {
-          tooltipDetails[i].comment = `C: ${c.note}`;
+          currentObj.comment = `C: ${c.note}`;
         } else {
           tooltipDetails.push(getPosition(c.reference, line.text, `C: ${c.note}`));
         }

@@ -5,10 +5,7 @@ export default function WorkList({ keys, recordType, links }) {
   const [records, setRecords] = useState([]);
   const [errors, setErrors] = useState([]);
   const { viewLink, editLink, deleteLink } = links;
-  let cols = `grid-cols-1`;
-  if (records.length > 0) {
-    cols = `grid-cols-${keys.length + 1}`;
-  }
+  const cols = `grid-cols-${keys.length + 1}`;
   console.log(cols);
 
   useEffect(() => {
