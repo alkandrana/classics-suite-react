@@ -1,31 +1,29 @@
-import WorkList from "../opus/WorkList";
+import WorkList from "../ui/WorkList";
 
 export default function Vocab(){
     console.log("On Vocab page!");
 
     const keys = [
         {
-            name: "vocab",
-            type: "complex",
-            subname: "lemma",
+            name: "lemma",
+            type: "simple",
             label: "Lemma"
         },
         {
-            name: "form",
+            name: "partOfSpeech",
             type: "simple",
-            label: "Form"
-        },
-        {
-            name: "vocab",
-            type: "complex",
-            subname: "partOfSpeech",
             label: "Part of Speech"
         },
         {
-            name: "vocab",
-            type: "complex",
-            subname: "definition",
+            name: "definition",
+            type: "simple",
             label: "Definition"
+        },
+        {
+            name: "language",
+            type: "complex",
+            subname: "name",
+            label: "Language"
         }
     ]
 
@@ -36,6 +34,9 @@ export default function Vocab(){
     }
 
     return (
-        <WorkList keys={keys} links={links} recordType={"vocab"}/>
+        <>
+            <h1 className="text-lg">Vocab List</h1>
+            <WorkList keys={keys} links={links} recordType={"vocab"}/>
+        </>
     )
 }

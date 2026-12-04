@@ -8,8 +8,10 @@ export default function WorkList({keys, recordType, links}) {
 
     useEffect(() => {
         fetchAll(recordType).then((result) => {
+            console.log(result);
             if (result.status == "success"){
                 setRecords(result.data);
+
             } else {
                 setErrors(result.errors);
             }
@@ -25,19 +27,17 @@ export default function WorkList({keys, recordType, links}) {
             ))}
             <div className="grid grid-cols-5 gap-4 font-bold">
                 {keys.map((k, i) => {
-                    console.log(`${i}: ${k.name}`);
                     return <p key={i}className="border">{k.label}</p>;
                 })}
                 <p className="border">Actions</p>
             </div>
             {records.map((w) => (
-                <div key={w.id} className="grid grid-cols-5 gap-4">
+                <div key={w.id} className="grid grid-cols-5 gap-4 border">
                     {keys.map((k, i) => {
-                        console.log(i, k.name)
                         if (k.type == "simple"){
                             return <p key={i}>{w[k.name]}</p>
                         } else {
-                            return <p key={i}>{w[k.name][k.subname]}</p>
+                            return <p key={i}>{w[k.name] ? w[k.name][k.subname] : ""}</p>
                         }
                     })}
                     <div>

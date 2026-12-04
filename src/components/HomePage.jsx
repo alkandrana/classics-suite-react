@@ -1,4 +1,4 @@
-import WorkList from "./opus/WorkList"
+import WorkList from "./ui/WorkList"
 export default function HomePage() {
 
     const keys = [
